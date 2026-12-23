@@ -51,7 +51,7 @@ SinglePicto(
 \arguments{
 \item{x}{Input data which determines the number of icons (\code{x/scale}) filled in the pictograph.}
 
-\item{total.icons}{Total number of icons. Defaults to \code{total.icons=ceiling(x/scale)}.}
+\item{total.icons}{Total number of icons. Defaults to \code{total.icons=max(1, ceiling(x/scale))}.}
 
 \item{image}{The name of the icon to use (e.g. \code{"star", "stickman"}) or the URL of an image when \code{is.custom.url} is true.}
 
