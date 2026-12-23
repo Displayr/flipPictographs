@@ -34,6 +34,20 @@ test_that("VisualizeNumber",
                     label.data.prefix = "\"", label.data.suffix = "\""), NA)
 })
 
+test_that("Repeated icons without total icons draw one empty icon for a zero or missing input",
+{
+    zero <- VisualizeNumber(0, display = "Pictograph (repeated icons)")
+    expect_equal(numImages(zero), 1)
+    expect_equal(proportion(zero), 0)
+    na.input <- VisualizeNumber(NA, display = "Pictograph (repeated icons)")
+    expect_equal(numImages(na.input), 1)
+    expect_equal(proportion(na.input), 0)
+
+    four <- VisualizeNumber(4, display = "Pictograph (repeated icons)")
+    expect_equal(numImages(four), 4)
+    expect_equal(proportion(four), 1)
+})
+
 # This is QTable with the Base n statistic
 tabWithN <- structure(c(12.2448979591837, 6.12244897959184, 4.08163265306122,
 6.12244897959184, 4.08163265306122, 8.16326530612245, 22.4489795918367,

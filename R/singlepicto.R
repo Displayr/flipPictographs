@@ -4,7 +4,7 @@
 #' and dimensions.
 #' @seealso PictographChart to create a chart or table of pictographs
 #' @param x Input data which determines the number of icons (\code{x/scale}) filled in the pictograph.
-#' @param total.icons Total number of icons. Defaults to \code{total.icons=ceiling(x/scale)}.
+#' @param total.icons Total number of icons. Defaults to \code{total.icons=max(1, ceiling(x/scale))}.
 #' @param image The name of the icon to use (e.g. \code{"star", "stickman"}) or the URL of an image when \code{is.custom.url} is true.
 #' @param base.image The URL of the base image. Only used if \code{is.custom.url = TRUE} and \code{hide.base.image = FALSE}.
 #' @param is.custom.url When set to true, image is expected to be a URL to an jpeg or png image file available from online.
@@ -162,8 +162,9 @@ SinglePicto <- function (x,
         warning("The input value is too large to plot, and the Scale has been set to ", scale, ". Consider entering a larger Scale value in the inputs.\n")
     }
     x <- x/scale
+    # An input of zero still needs one (empty) icon: with none, prop below is 0/0
     if (is.na(total.icons))
-        total.icons <- ceiling(x)
+        total.icons <- max(1, ceiling(x))
     if (length(total.icons) != 1 && total.icons > 0)
         StopForUserError("The total icons must be a single numeric value and greater than zero\n")
     if (!is.na(number.rows) && (number.rows <= 0 || number.rows != ceiling(number.rows)))

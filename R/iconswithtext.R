@@ -118,8 +118,9 @@ iconsWithText <- function (x,
         warning("The input value is too large to plot, and the Scale has been set to ", scale, ". Consider entering a larger Scale value in the inputs.\n")
     }
     x <- x/scale
+    # An input of zero still needs one (empty) icon: with none, prop below is 0/0
     if (is.na(total.icons))
-        total.icons <- ceiling(x)
+        total.icons <- max(1, ceiling(x))
     if (length(total.icons) != 1 && total.icons > 0)
         StopForUserError("The total icons must be a single numeric value and greater than zero\n")
     if (!is.na(number.rows) && (number.rows <= 0 || number.rows != ceiling(number.rows)))

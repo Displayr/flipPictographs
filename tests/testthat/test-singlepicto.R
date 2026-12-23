@@ -4,6 +4,13 @@ test_that("SinglePicto runs (simple example)", {
     expect_error( SinglePicto(2.5, 5), NA)
 })
 
+test_that("SinglePicto without total icons draws one empty icon for a zero input", {
+    zero <- SinglePicto(0)
+    expect_equal(numImages(zero), 1)
+    expect_equal(proportion(zero), 0)
+    expect_equal(numImages(SinglePicto(4)), 4)
+})
+
 test_that("SinglePicto accepts width parameter", {
     expect_error( SinglePicto(2.5, 5, icon.width=10), NA)
 })
